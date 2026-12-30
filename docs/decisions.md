@@ -135,3 +135,10 @@ Dates refer to 2026.
 - **Context:** The repository and site are public (D-008), and the first draft of the updated resume included a personal phone number. The previously published resume did not.
 - **Alternatives:** Publish the number (rejected: a number in public git history cannot be reliably withdrawn); commit the source files.
 - **Outcome:** Visitors reach the owner through email, LinkedIn, or the contact form. When the resume changes, regenerate both public files.
+
+## D-023 — Deploy from GitHub Actions with keyless Google Cloud login (2026-12-30)
+
+- **Decision:** `.github/workflows/deploy.yml` checks both packages on every PR and, on merge to `main`, builds the images, pushes them tagged with the commit SHA, and updates the Cloud Run service. Documentation-only merges do not deploy. GitHub signs in through Workload Identity Federation as a dedicated `github-deployer` service account.
+- **Context:** Deploys were manual. The repository is public, so no Google credential should be stored in it or in GitHub.
+- **Alternatives:** A service account key in GitHub secrets (rejected: long-lived credential that can leak); a Cloud Build trigger (rejected: needs a separate GitHub connection and keeps logs away from the PR).
+- **Outcome:** Google only accepts tokens from this repository ID running `deploy.yml` on `main`; renaming the repository or the workflow file requires updating the provider condition. The account can write to the image repository, update the `portfolio-website` service, and act as its runtime account. Third-party actions are pinned to commit SHAs. `GITHUB_TOKEN` for the backend stays in Secret Manager. The workflow only updates images: changes to `cloudrun.service.yaml` are still applied manually.

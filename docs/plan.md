@@ -58,9 +58,9 @@ Definition of done: `cargo fmt --check`, `cargo clippy --all-targets -- -D warni
 
 Definition of done: all four pages work end-to-end against the local backend; backend and frontend checks and builds are green.
 
-## Phase 5 — CI, docs, handoff ☐
+## Phase 5 — CI, docs, handoff ▶
 
-- GitHub Actions per package: typecheck, lint, test, build on every PR.
+- ✅ GitHub Actions (`.github/workflows/deploy.yml`): lint, typecheck, test, and build on every PR; deploy to Cloud Run on merge to `main` (D-023).
 - README: <10-minute setup, env var table, API docs link, EC2 deploy instructions, how the frontend talks to the backend.
 - Mark phases complete here; update `AGENTS.*.md` if commands or structure changed.
 

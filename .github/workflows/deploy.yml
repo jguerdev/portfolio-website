@@ -1,0 +1,114 @@
+name: Deploy
+
+on:
+    pull_request:
+        branches: [main]
+    push:
+        branches: [main]
+        paths-ignore:
+            - 'docs/**'
+            - '**.md'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+env:
+    PROJECT_ID: portfolio-website-517718
+    REGION: us-east1
+    SERVICE: portfolio-website
+    REGISTRY: us-east1-docker.pkg.dev/portfolio-website-517718/cloud-run-source-deploy
+
+jobs:
+    frontend:
+        name: Frontend checks
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        defaults:
+            run:
+                working-directory: frontend
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+              with:
+                  package_json_file: frontend/package.json
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 24
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm lint
+            - run: pnpm test
+            - run: pnpm build
+
+    backend:
+        name: Backend checks
+        runs-on: ubuntu-24.04
+        timeout-minutes: 15
+        defaults:
+            run:
+                working-directory: backend
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
+            - run: cargo fmt --check
+            - run: cargo clippy --locked --all-targets -- -D warnings
+            - run: cargo test --locked
+
+    deploy:
+        name: Deploy to Cloud Run
+        needs: [frontend, backend]
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        runs-on: ubuntu-24.04
+        timeout-minutes: 30
+        concurrency:
+            group: deploy-production
+            cancel-in-progress: false
+        permissions:
+            contents: read
+            id-token: write # exchanged for a short-lived Google token; no stored key
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            # Build before signing in so credentials never exist during a build.
+            - name: Build images
+              run: |
+                  docker build -f frontend/Dockerfile.cloudrun \
+                      -t "${REGISTRY}/portfolio-frontend:${GITHUB_SHA}" \
+                      -t "${REGISTRY}/portfolio-frontend:latest" frontend &
+                  frontend_pid=$!
+                  docker build \
+                      -t "${REGISTRY}/portfolio-backend:${GITHUB_SHA}" \
+                      -t "${REGISTRY}/portfolio-backend:latest" backend
+                  wait "${frontend_pid}"
+
+            - name: Sign in to Google Cloud
+              uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+              with:
+                  workload_identity_provider: projects/856756285987/locations/global/workloadIdentityPools/github/providers/portfolio-website
+                  service_account: github-deployer@portfolio-website-517718.iam.gserviceaccount.com
+
+            - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+
+            - name: Push images
+              run: |
+                  gcloud auth configure-docker us-east1-docker.pkg.dev --quiet
+                  docker push --all-tags "${REGISTRY}/portfolio-frontend"
+                  docker push --all-tags "${REGISTRY}/portfolio-backend"
+
+            - name: Deploy
+              run: |
+                  gcloud run services update "${SERVICE}" \
+                      --project "${PROJECT_ID}" --region "${REGION}" \
+                      --container frontend --image "${REGISTRY}/portfolio-frontend:${GITHUB_SHA}" \
+                      --container backend --image "${REGISTRY}/portfolio-backend:${GITHUB_SHA}"
+
+            - name: Check the live site
+              run: |
+                  curl --fail --silent --show-error --output /dev/null --retry 5 --retry-all-errors https://jguer.dev/
+                  curl --fail --silent --show-error --output /dev/null --retry 5 --retry-all-errors https://jguer.dev/api/health
