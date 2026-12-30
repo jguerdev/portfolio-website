@@ -6,7 +6,7 @@ export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/jguerdev';
 export const DEFAULT_PROFILE = {
     name: 'Javier Guerra',
     title: 'Software Engineer',
-    email: 'guerrajavierswe@att.net',
+    email: 'jguerdev@gmail.com',
     location: 'United States',
     shortBio:
         'Software engineer and computer science student at Florida International University. I work mostly in C++ and Rust on systems projects such as real-time event processing and networked voice chat, and I also build backend and cloud services.',
