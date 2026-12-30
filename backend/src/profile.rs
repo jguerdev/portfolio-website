@@ -8,7 +8,7 @@ pub fn default_profile() -> Profile {
     Profile {
         name: "Javier Guerra".to_owned(),
         title: "Software Engineer".to_owned(),
-        email: "guerrajavierswe@att.net".to_owned(),
+        email: "jguerdev@gmail.com".to_owned(),
         location: "United States".to_owned(),
         bio: bio.to_owned(),
         short_bio: short_bio.to_owned(),

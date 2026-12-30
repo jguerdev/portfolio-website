@@ -14,7 +14,7 @@ function makeProfile(overrides: Partial<Profile> = {}): Profile {
     return {
         name: 'Javier Guerra',
         title: 'Software Engineer',
-        email: 'guerrajavierswe@att.net',
+        email: 'jguerdev@gmail.com',
         location: 'United States',
         bio: 'Modern C++ background.\n\nTransitioning to Rust for memory safety.',
         shortBio: 'Software engineer',
