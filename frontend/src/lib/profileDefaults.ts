@@ -1,7 +1,7 @@
 import type { Social } from '@/api';
 
 export const GITHUB_PROFILE_URL = 'https://github.com/jguerdev';
-export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/javierguerradevelop/';
+export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/jguerdev';
 
 export const DEFAULT_PROFILE = {
     name: 'Javier Guerra',

@@ -75,4 +75,43 @@ describe('AboutPage', () => {
         expect(screen.getByText('Rust')).toBeInTheDocument();
         expect(container.querySelectorAll('[data-orientation="horizontal"]')).toHaveLength(1);
     });
+
+    it('renders work experience and education entries', () => {
+        useProfileMock.mockReturnValue({
+            data: makeProfile({
+                experience: [
+                    {
+                        company: 'Example Shop',
+                        position: 'Developer',
+                        startDate: 'Nov 2025',
+                        endDate: 'Feb 2026',
+                        description: 'Built a web application.',
+                        highlights: ['Added appointments.'],
+                    },
+                ],
+                education: [
+                    {
+                        institution: 'Example University',
+                        degree: 'Bachelor of Arts',
+                        field: 'Computer Science',
+                        startYear: '2026',
+                        endYear: '2028',
+                    },
+                ],
+            }),
+            message: null,
+            loading: false,
+            error: null,
+            refetch: vi.fn(),
+        });
+
+        renderAbout();
+
+        expect(screen.getByRole('heading', { name: 'Work Experience' })).toBeInTheDocument();
+        expect(screen.getByText('Example Shop')).toBeInTheDocument();
+        expect(screen.getByText('Added appointments.')).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Education' })).toBeInTheDocument();
+        expect(screen.getByText('Example University')).toBeInTheDocument();
+        expect(screen.getByText(/Computer Science/)).toBeInTheDocument();
+    });
 });

@@ -131,7 +131,7 @@ Dates refer to 2026.
 
 ## D-022 — Published resume omits the phone number (2026-12-30)
 
-- **Decision:** `frontend/public/resume.pdf` and `resume.png` are generated from the owner's resume with the phone number removed. The source files in `resumes/` are gitignored.
-- **Context:** The repository and site are public (D-008), and the source resume includes a personal phone number. The previously published resume did not.
-- **Alternatives:** Publish the resume unmodified (rejected by default: a number in public git history cannot be reliably withdrawn); commit the source files.
+- **Decision:** `frontend/public/resume.pdf` and `resume.png` are generated from a version of the owner's resume without a phone number. The source files in `resumes/` are gitignored.
+- **Context:** The repository and site are public (D-008), and the first draft of the updated resume included a personal phone number. The previously published resume did not.
+- **Alternatives:** Publish the number (rejected: a number in public git history cannot be reliably withdrawn); commit the source files.
 - **Outcome:** Visitors reach the owner through email, LinkedIn, or the contact form. When the resume changes, regenerate both public files.

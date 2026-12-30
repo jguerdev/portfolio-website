@@ -112,10 +112,7 @@ export function AboutPage() {
                 <>
                     <Separator className='my-16' />
                     <section>
-                        <SectionHeader
-                            title='Work Experience'
-                            subtitle='My professional journey and accomplishments'
-                        />
+                        <SectionHeader title='Work Experience' />
                         <div className='space-y-6'>
                             {profile.experience.map((job, index) => (
                                 <Card
@@ -183,10 +180,7 @@ export function AboutPage() {
                 <>
                     <Separator className='my-16' />
                     <section>
-                        <SectionHeader
-                            title='Education'
-                            subtitle='Academic background and qualifications'
-                        />
+                        <SectionHeader title='Education' />
                         <div className='space-y-6'>
                             {profile.education.map((school, index) => (
                                 <Card

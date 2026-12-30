@@ -201,6 +201,8 @@ async fn get_profile_returns_camel_case_profile_contract() {
     assert!(!parsed.bio.contains("Golang"));
     assert!(!parsed.skills.is_empty());
     assert_eq!(parsed.social_links.len(), 2);
+    assert!(!parsed.experience.is_empty());
+    assert!(!parsed.education.is_empty());
 }
 
 #[tokio::test]

@@ -1,4 +1,4 @@
-use crate::models::{Profile, Skill, SocialLink};
+use crate::models::{Job, Profile, School, Skill, SocialLink};
 
 /// Returns the static portfolio profile content served by `GET /api/profile`.
 pub fn default_profile() -> Profile {
@@ -57,11 +57,38 @@ pub fn default_profile() -> Profile {
             },
             SocialLink {
                 name: "LinkedIn".to_owned(),
-                url: "https://www.linkedin.com/in/javierguerradevelop/".to_owned(),
+                url: "https://www.linkedin.com/in/jguerdev".to_owned(),
                 icon: "linkedin".to_owned(),
             },
         ],
-        experience: Vec::new(),
-        education: Vec::new(),
+        experience: vec![Job {
+            company: "Pastoriza Auto Repair".to_owned(),
+            position: "Software Engineer".to_owned(),
+            start_date: "Nov 2025".to_owned(),
+            end_date: "Feb 2026".to_owned(),
+            description: "Built a web application for a local auto repair shop in Miami, FL, using TypeScript, React, HTML, and CSS.".to_owned(),
+            highlights: vec![
+                "Worked with the business owner to plan and build the application, which increased customer engagement and exposure for the shop.".to_owned(),
+                "Developed an online store for selling excess parts, reducing storage costs and increasing profits.".to_owned(),
+                "Added an appointments feature that lets customers describe their vehicle's problem up front so the mechanic can give an accurate quote.".to_owned(),
+                "Gathered feedback from customers and used it to improve the application.".to_owned(),
+            ],
+        }],
+        education: vec![
+            School {
+                institution: "Florida International University".to_owned(),
+                degree: "Bachelor of Arts".to_owned(),
+                field: "Computer Science".to_owned(),
+                start_year: "2026".to_owned(),
+                end_year: "2028 (expected)".to_owned(),
+            },
+            School {
+                institution: "Miami Dade College".to_owned(),
+                degree: "Associate in Arts".to_owned(),
+                field: "Biology".to_owned(),
+                start_year: "2017".to_owned(),
+                end_year: "2020".to_owned(),
+            },
+        ],
     }
 }
