@@ -96,7 +96,7 @@ export function AboutPage() {
                     <section>
                         <SectionHeader
                             title='Skills & Technologies'
-                            subtitle='Core languages, runtimes, and tooling behind my systems and backend work'
+                            subtitle='Languages, libraries, and tools I use'
                         />
                         <div className='grid sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                             {profile.skills.map((skill, index) => (

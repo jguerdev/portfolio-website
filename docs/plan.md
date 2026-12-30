@@ -1,7 +1,7 @@
 # Plan — Portfolio site (React frontend + Rust backend)
 
 Working plan for the repo. Status legend: ✅ done · ▶ in progress · ☐ pending.
-Last updated: 2026-12-23.
+Last updated: 2026-12-30.
 
 ## Phase 0 — Discovery and plan ✅ (approved 2026-09-30)
 
@@ -54,6 +54,7 @@ Definition of done: `cargo fmt --check`, `cargo clippy --all-targets -- -D warni
 - Point the frontend at the backend using only `VITE_API_URL` and verify all four pages (`/`, `/about`, `/repos`, `/contact`) against the live local backend.
 - Verify no token, secret, or contact PII appears in API responses, logs, or the built `dist/`.
 - Added Google Cloud Run multi-container deployment config (`cloudrun.service.yaml`, `frontend/Dockerfile.cloudrun`, `frontend/nginx.cloudrun.conf`), fixed `backend/Dockerfile.dev` stale placeholder build caching, deployed `portfolio-website` in `us-east1`, mapped `jguer.dev` / `www.jguer.dev`, and wired `GITHUB_TOKEN` from Secret Manager (`portfolio-github-token`) into the backend container (D-021).
+- Replaced the resume PDF and preview, and rewrote the profile, Home, Contact, and footer copy to match it (D-022).
 
 Definition of done: all four pages work end-to-end against the local backend; backend and frontend checks and builds are green.
 

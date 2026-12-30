@@ -35,8 +35,8 @@ export function Footer() {
                             <span className='gradient-text'>Javier Guerra</span>
                         </Link>
                         <p className='text-muted-foreground text-sm max-w-xs leading-relaxed'>
-                            Systems engineering rooted in modern C++, advancing into Rust for memory
-                            safety, fearless concurrency, and reliable backend services.
+                            Software engineer in C++ and Rust, working on systems and backend
+                            projects.
                         </p>
                     </div>
 

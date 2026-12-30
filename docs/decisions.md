@@ -128,3 +128,10 @@ Dates refer to 2026.
 - **Context:** Supersedes D-001's EC2 VPS operational overhead with scale-to-zero managed containers while keeping `docker-compose.yml` intact for local/VPS parity.
 - **Alternatives:** Two separate Cloud Run services (rejected: requires cross-origin `VITE_API_URL` rebuilds or a paid Cloud Load Balancer for unified routing); keeping EC2 + Let's Encrypt certbot (rejected: ongoing VM and TLS renewal maintenance).
 - **Outcome:** Single public origin (`https://jguer.dev`), automatic TLS provisioning/renewal, scale-to-zero cost efficiency, and zero backend code changes.
+
+## D-022 — Published resume omits the phone number (2026-12-30)
+
+- **Decision:** `frontend/public/resume.pdf` and `resume.png` are generated from the owner's resume with the phone number removed. The source files in `resumes/` are gitignored.
+- **Context:** The repository and site are public (D-008), and the source resume includes a personal phone number. The previously published resume did not.
+- **Alternatives:** Publish the resume unmodified (rejected by default: a number in public git history cannot be reliably withdrawn); commit the source files.
+- **Outcome:** Visitors reach the owner through email, LinkedIn, or the contact form. When the resume changes, regenerate both public files.

@@ -22,12 +22,14 @@ function renderHome() {
 }
 
 describe('HomePage', () => {
-    it('renders the C++ to Rust hero content and real GitHub link when profile data is unavailable', () => {
+    it('renders the fallback hero content and real GitHub link when profile data is unavailable', () => {
         renderHome();
 
         expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Javier Guerra');
         expect(screen.getByText('Software Engineer')).toBeInTheDocument();
-        expect(screen.getByText(/transitioning to Rust for memory safety/i)).toBeInTheDocument();
+        expect(
+            screen.getByText(/work mostly in C\+\+ and Rust on systems projects/i),
+        ).toBeInTheDocument();
         expect(screen.queryByText(/golang/i)).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
             'href',
