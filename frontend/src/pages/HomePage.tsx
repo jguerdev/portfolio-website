@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Cpu, Mail, MapPin, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, Cpu, Mail, MapPin, Network, Server } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GitHubIcon, LinkedInIcon, ProfileImage } from '@/components/shared';
 import { useProfile } from '@/hooks';
 import { DEFAULT_PROFILE } from '@/lib/profileDefaults';
 
 const focusAreas = [
-    { icon: Cpu, label: 'Modern C++ Systems' },
-    { icon: ShieldCheck, label: 'Rust Memory Safety' },
-    { icon: Zap, label: 'Fearless Concurrency' },
+    { icon: Cpu, label: 'C++ & Rust' },
+    { icon: Network, label: 'Networking & Real-Time Systems' },
+    { icon: Server, label: 'Backend & Cloud' },
 ];
 
 export function HomePage() {
@@ -37,7 +37,7 @@ export function HomePage() {
                                     className='w-2 h-2 rounded-full bg-primary'
                                     aria-hidden='true'
                                 />
-                                C++ → Rust · Systems &amp; Backend Engineering
+                                Systems &amp; Backend Software
                             </div>
                             <h1 className='text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.08] opacity-0 animate-fade-in animation-delay-150'>
                                 <span className='gradient-text'>{name}</span>

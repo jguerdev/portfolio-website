@@ -96,7 +96,7 @@ export function AboutPage() {
                     <section>
                         <SectionHeader
                             title='Skills & Technologies'
-                            subtitle='Core languages, runtimes, and tooling behind my systems and backend work'
+                            subtitle='Languages, libraries, and tools I use'
                         />
                         <div className='grid sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                             {profile.skills.map((skill, index) => (
@@ -112,10 +112,7 @@ export function AboutPage() {
                 <>
                     <Separator className='my-16' />
                     <section>
-                        <SectionHeader
-                            title='Work Experience'
-                            subtitle='My professional journey and accomplishments'
-                        />
+                        <SectionHeader title='Work Experience' />
                         <div className='space-y-6'>
                             {profile.experience.map((job, index) => (
                                 <Card
@@ -183,10 +180,7 @@ export function AboutPage() {
                 <>
                     <Separator className='my-16' />
                     <section>
-                        <SectionHeader
-                            title='Education'
-                            subtitle='Academic background and qualifications'
-                        />
+                        <SectionHeader title='Education' />
                         <div className='space-y-6'>
                             {profile.education.map((school, index) => (
                                 <Card

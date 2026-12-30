@@ -51,3 +51,6 @@ Thumbs.db
 
 # Internal planning (never commit)
 implementation_instructions.md
+
+# Source resumes (may contain personal data; the public copy lives in frontend/public)
+/resumes/

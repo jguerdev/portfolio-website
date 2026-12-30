@@ -1,7 +1,7 @@
 import type { Social } from '@/api';
 
 export const GITHUB_PROFILE_URL = 'https://github.com/jguerdev';
-export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/javierguerradevelop/';
+export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/jguerdev';
 
 export const DEFAULT_PROFILE = {
     name: 'Javier Guerra',
@@ -9,7 +9,7 @@ export const DEFAULT_PROFILE = {
     email: 'guerrajavierswe@att.net',
     location: 'United States',
     shortBio:
-        'Software engineer with a foundation in low-level, high-performance modern C++, transitioning to Rust for memory safety, fearless concurrency, and reliable backend services.',
+        'Software engineer and computer science student at Florida International University. I work mostly in C++ and Rust on systems projects such as real-time event processing and networked voice chat, and I also build backend and cloud services.',
     socialLinks: [
         { name: 'GitHub', url: GITHUB_PROFILE_URL, icon: 'github' },
         { name: 'LinkedIn', url: LINKEDIN_PROFILE_URL, icon: 'linkedin' },

@@ -112,7 +112,7 @@ export function ContactPage() {
         <div className='container mx-auto px-4 py-16 md:py-24'>
             <SectionHeader
                 title='Get in Touch'
-                subtitle="Have a question or want to discuss systems engineering or Rust? I'd love to hear from you."
+                subtitle='Have a question, an opportunity, or a project to discuss? Send me a message.'
                 level={1}
             />
 
